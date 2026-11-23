@@ -1,21 +1,24 @@
 "use client";
 
 import Image from "next/image";
-import React from "react";
+import React, { useState } from "react";
 import { motion, useMotionValue, useTransform, useSpring } from "framer-motion";
 import Link from "next/link";
 import { BsArrowRight, BsLinkedin } from "react-icons/bs";
 import { HiDownload } from "react-icons/hi";
 import { FaGithubSquare } from "react-icons/fa";
 import { HiLocationMarker } from "react-icons/hi";
+import { FiCopy, FiCheck } from "react-icons/fi";
 import { TypeAnimation } from "react-type-animation";
 import { useSectionInView } from "@/lib/hooks";
 import { useActiveSectionContext } from "@/context/active-section-context";
+import toast from "react-hot-toast";
 import DP from "../public/my-dp.png";
 
 export default function Intro() {
   const { ref } = useSectionInView("Home", 0.5);
   const { setActiveSection, setTimeOfLastClick } = useActiveSectionContext();
+  const [copied, setCopied] = useState(false);
 
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
@@ -37,6 +40,18 @@ export default function Intro() {
   const handleMouseLeave = () => {
     mouseX.set(0);
     mouseY.set(0);
+  };
+
+  const copyEmail = async () => {
+    const email = "ramannagar08082000@gmail.com";
+    try {
+      await navigator.clipboard.writeText(email);
+      setCopied(true);
+      toast.success("Email copied to clipboard!");
+      setTimeout(() => setCopied(false), 2500);
+    } catch {
+      toast.error("Failed to copy email.");
+    }
   };
 
   return (
@@ -65,7 +80,7 @@ export default function Intro() {
           <div className="absolute inset-0 rounded-full bg-indigo-500/30 blur-2xl scale-150 -z-10" />
           {/* spinning gradient ring */}
           <div className="absolute inset-0 rounded-full photo-ring p-[3px] -m-[3px]" />
-          {/* white gap ring */}
+          {/* gap ring */}
           <div className="absolute inset-0 rounded-full bg-white dark:bg-[#0a0f1e] scale-[1.04]" />
           <Image
             src={DP}
@@ -94,11 +109,11 @@ export default function Intro() {
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.2 }}
       >
-        <span className="badge bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800">
+        <span className="badge bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 font-medium">
           <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
-          Open to opportunities
+          Available for Senior & Full-Stack Frontend Roles
         </span>
-        <span className="badge bg-gray-100 text-gray-600 dark:bg-white/10 dark:text-gray-400 border border-gray-200 dark:border-white/10">
+        <span className="badge bg-gray-100 text-gray-700 dark:bg-white/10 dark:text-gray-300 border border-gray-200 dark:border-white/10">
           <HiLocationMarker className="text-accent" />
           Indore, India
         </span>
@@ -106,25 +121,25 @@ export default function Intro() {
 
       {/* heading */}
       <motion.div
-        className="mb-6 px-4"
-        initial={{ opacity: 0, y: 100 }}
+        className="mb-7 px-4"
+        initial={{ opacity: 0, y: 40 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.1 }}
       >
         <h1 className="font-display text-5xl sm:text-7xl font-black leading-tight mb-3 tracking-tight">
-          Hi, I'm <span className="gradient-text">Raman Nagar</span> 👋
+          Hi, I&apos;m <span className="gradient-text">Raman Nagar</span> 👋
         </h1>
-        <div className="text-xl sm:text-2xl font-display font-semibold text-gray-600 dark:text-gray-300 h-9">
+        <div className="text-xl sm:text-2xl font-display font-semibold text-gray-700 dark:text-gray-200 h-9">
           <TypeAnimation
             sequence={[
               "Frontend Engineer",
-              2000,
-              "React & Next.js Developer",
-              2000,
+              2200,
+              "React & Next.js Architect",
+              2200,
               "TypeScript Specialist",
-              2000,
-              "UI/UX Focused Developer",
-              2000,
+              2200,
+              "Visual Workflow & AI Integrator",
+              2200,
             ]}
             wrapper="span"
             speed={50}
@@ -132,26 +147,25 @@ export default function Intro() {
             className="text-accent"
           />
         </div>
-        <p className="mt-4 text-base sm:text-lg text-gray-600 dark:text-gray-400 max-w-[42rem] mx-auto leading-relaxed">
-          4 years building{" "}
-          <span className="font-semibold text-gray-800 dark:text-gray-200">
-            enterprise-grade web apps
-          </span>
-          , admin dashboards, and scalable UIs using React, Next.js, TypeScript,
-          and Redux Toolkit.
+        <p className="mt-4 text-base sm:text-lg text-gray-600 dark:text-gray-300 max-w-[44rem] mx-auto leading-relaxed">
+          Frontend Engineer with{" "}
+          <span className="font-semibold text-gray-900 dark:text-white">
+            4+ years of experience
+          </span>{" "}
+          building enterprise admin platforms, multilingual SaaS products, and visual workflow builders using React, Next.js, TypeScript, and AI-powered automations.
         </p>
       </motion.div>
 
       {/* CTA buttons */}
       <motion.div
-        className="flex flex-col sm:flex-row items-center justify-center gap-3 px-4 text-base font-medium"
-        initial={{ opacity: 0, y: 100 }}
+        className="flex flex-col sm:flex-row items-center justify-center gap-3 px-4 text-base font-medium flex-wrap"
+        initial={{ opacity: 0, y: 40 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.2 }}
       >
         <Link
           href="#contact"
-          className="group bg-[#6366f1] hover:bg-[#4f46e5] text-white px-7 py-3 flex items-center gap-2 rounded-full outline-none focus:scale-105 hover:scale-105 active:scale-105 transition shadow-lg shadow-indigo-500/25"
+          className="group bg-[#6366f1] hover:bg-[#4f46e5] text-white px-7 py-3 flex items-center gap-2 rounded-full outline-none focus:scale-105 hover:scale-105 active:scale-95 transition shadow-lg shadow-indigo-500/25 text-sm sm:text-base font-semibold"
           onClick={() => {
             const now = Date.now();
             setActiveSection("Contact");
@@ -163,33 +177,49 @@ export default function Intro() {
         </Link>
 
         <a
-          className="group bg-white dark:bg-white/10 px-7 py-3 flex items-center gap-2 rounded-full outline-none focus:scale-105 hover:scale-105 active:scale-105 transition cursor-pointer borderBlack hover:bg-gray-50 dark:hover:bg-white/20 shadow-sm"
+          className="group bg-white dark:bg-slate-800/90 text-gray-800 dark:text-white px-6 py-3 flex items-center gap-2 rounded-full outline-none focus:scale-105 hover:scale-105 active:scale-95 transition cursor-pointer border border-black/10 dark:border-slate-700 shadow-sm text-sm sm:text-base font-semibold"
           href="/Raman-Resume.pdf"
           download
         >
           Download CV
-          <HiDownload className="opacity-60 group-hover:translate-y-1 transition" />
+          <HiDownload className="opacity-60 group-hover:translate-y-0.5 transition" />
         </a>
 
-        <a
-          className="bg-white dark:bg-white/10 p-4 text-[#6366f1] hover:text-[#4f46e5] flex items-center rounded-full focus:scale-105 hover:scale-105 active:scale-105 transition cursor-pointer borderBlack shadow-sm hover:bg-gray-50 dark:hover:bg-white/20"
-          href="https://www.linkedin.com/in/raman-nagar-733b78158"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="LinkedIn profile"
+        {/* Copy email quick button */}
+        <button
+          onClick={copyEmail}
+          className="group bg-white dark:bg-slate-800/90 text-gray-700 dark:text-white px-5 py-3 flex items-center gap-2 rounded-full outline-none focus:scale-105 hover:scale-105 active:scale-95 transition cursor-pointer border border-black/10 dark:border-slate-700 shadow-sm text-sm font-semibold"
+          aria-label="Copy email address"
         >
-          <BsLinkedin />
-        </a>
+          {copied ? (
+            <FiCheck className="text-emerald-500 text-base" />
+          ) : (
+            <FiCopy className="text-[#6366f1] text-base group-hover:rotate-12 transition-transform" />
+          )}
+          <span>{copied ? "Copied!" : "Copy Email"}</span>
+        </button>
 
-        <a
-          className="bg-white dark:bg-white/10 p-4 text-[#6366f1] hover:text-[#4f46e5] flex items-center text-[1.35rem] rounded-full focus:scale-105 hover:scale-105 active:scale-105 transition cursor-pointer borderBlack shadow-sm hover:bg-gray-50 dark:hover:bg-white/20"
-          href="https://github.com/Raman-Nagar"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="GitHub profile"
-        >
-          <FaGithubSquare />
-        </a>
+        <div className="flex items-center gap-3">
+          <a
+            className="bg-white dark:bg-slate-800/90 p-3.5 text-[#6366f1] hover:text-[#4f46e5] flex items-center rounded-full focus:scale-105 hover:scale-105 active:scale-95 transition cursor-pointer border border-black/10 dark:border-slate-700 shadow-sm"
+            href="https://www.linkedin.com/in/raman-nagar-733b78158"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="LinkedIn profile"
+          >
+            <BsLinkedin size={18} />
+          </a>
+
+          <a
+            className="bg-white dark:bg-slate-800/90 p-3.5 text-[#6366f1] hover:text-[#4f46e5] flex items-center rounded-full focus:scale-105 hover:scale-105 active:scale-95 transition cursor-pointer border border-black/10 dark:border-slate-700 shadow-sm"
+            href="https://github.com/Raman-Nagar"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub profile"
+          >
+            <FaGithubSquare size={20} />
+          </a>
+        </div>
       </motion.div>
     </section>
   );

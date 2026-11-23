@@ -26,15 +26,18 @@ export const metadata: Metadata = {
     template: "%s | Raman Nagar",
   },
   description:
-    "Frontend Engineer with 4 years of experience building enterprise web apps, admin dashboards, and scalable UIs using React, Next.js, TypeScript, and Redux Toolkit.",
+    "Frontend Engineer with 4+ years of experience building enterprise SaaS platforms, multilingual web apps, visual workflow builders, and AI-powered automations using React, Next.js, TypeScript, and Docker/AWS.",
   keywords: [
     "Raman Nagar",
     "Frontend Engineer",
     "React Developer",
     "Next.js Developer",
     "TypeScript Developer",
-    "Redux Toolkit",
+    "React Flow",
     "TanStack Query",
+    "Redux Toolkit",
+    "n8n Workflow Automation",
+    "next-intl Multilingual",
     "Frontend Developer India",
     "React Next.js Portfolio",
     "Indore Developer",
@@ -48,7 +51,7 @@ export const metadata: Metadata = {
     siteName: "Raman Nagar | Frontend Engineer",
     title: "Raman Nagar | Frontend Engineer — React, Next.js, TypeScript",
     description:
-      "Frontend Engineer with 4 years of experience building enterprise web apps, admin dashboards, and scalable UIs using React, Next.js, TypeScript, and Redux Toolkit.",
+      "Frontend Engineer with 4+ years of experience building enterprise SaaS platforms, multilingual web apps, visual workflow builders, and AI-powered automations using React, Next.js, TypeScript, and Docker/AWS.",
     images: [
       {
         url: "/og-image.png",
@@ -62,7 +65,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Raman Nagar | Frontend Engineer — React, Next.js, TypeScript",
     description:
-      "Frontend Engineer with 4 years of experience building enterprise web apps, admin dashboards, and scalable UIs using React, Next.js, TypeScript, and Redux Toolkit.",
+      "Frontend Engineer with 4+ years of experience building enterprise SaaS platforms, multilingual web apps, visual workflow builders, and AI-powered automations using React, Next.js, TypeScript, and Docker/AWS.",
     images: ["/og-image.png"],
     creator: "@raman_nagar_dev",
   },
@@ -92,20 +95,38 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className="!scroll-smooth">
+    <html lang="en" className="!scroll-smooth" suppressHydrationWarning>
       <head>
         <meta name="theme-color" content="#6366f1" />
+        {/* Instant Zero-FOUC theme script */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              (function() {
+                try {
+                  var stored = localStorage.getItem('theme');
+                  var isDark = stored ? stored === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+                  if (isDark) {
+                    document.documentElement.classList.add('dark');
+                  } else {
+                    document.documentElement.classList.remove('dark');
+                  }
+                } catch (e) {}
+              })();
+            `,
+          }}
+        />
       </head>
       <body
-        className={`${inter.variable} ${sora.variable} font-sans bg-gray-50 text-gray-950 relative pt-28 sm:pt-36 dark:bg-[#0a0f1e] dark:text-gray-50 dark:text-opacity-90 noise `}
+        className={`${inter.variable} ${sora.variable} font-sans bg-gray-50 text-gray-950 relative pt-28 sm:pt-36 dark:bg-[#0a0f1e] dark:text-gray-50 dark:text-opacity-90 noise`}
       >
         {/* mesh gradient background */}
-        <div className="fixed inset-0 -z-20 bg-[radial-gradient(ellipse_80%_50%_at_50%_-20%,rgba(99,102,241,0.12),transparent)] dark:bg-[radial-gradient(ellipse_80%_50%_at_50%_-20%,rgba(99,102,241,0.18),transparent)]" />
+        <div className="fixed inset-0 -z-20 bg-[radial-gradient(ellipse_80%_50%_at_50%_-20%,rgba(99,102,241,0.12),transparent)] dark:bg-[radial-gradient(ellipse_80%_50%_at_50%_-20%,rgba(99,102,241,0.18),transparent)] pointer-events-none" />
 
-        {/* accent blobs — larger, softer, more premium */}
-        <div className="fixed top-[-10rem] -z-10 right-[5rem] h-[45rem] w-[45rem] rounded-full bg-indigo-200/40 dark:bg-indigo-900/20 blur-[8rem]" />
-        <div className="fixed top-[20rem] -z-10 left-[-20rem] h-[40rem] w-[55rem] rounded-full bg-violet-200/30 dark:bg-violet-900/15 blur-[8rem]" />
-        <div className="fixed bottom-[-10rem] -z-10 right-[-10rem] h-[35rem] w-[35rem] rounded-full bg-pink-200/20 dark:bg-pink-900/10 blur-[8rem]" />
+        {/* accent blobs — soft and ambient */}
+        <div className="fixed top-[-10rem] -z-10 right-[5rem] h-[45rem] w-[45rem] rounded-full bg-indigo-200/40 dark:bg-indigo-900/20 blur-[8rem] pointer-events-none" />
+        <div className="fixed top-[20rem] -z-10 left-[-20rem] h-[40rem] w-[55rem] rounded-full bg-violet-200/30 dark:bg-violet-900/15 blur-[8rem] pointer-events-none" />
+        <div className="fixed bottom-[-10rem] -z-10 right-[-10rem] h-[35rem] w-[35rem] rounded-full bg-pink-200/20 dark:bg-pink-900/10 blur-[8rem] pointer-events-none" />
 
         <ThemeContextProvider>
           <ActiveSectionContextProvider>

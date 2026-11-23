@@ -1,15 +1,14 @@
 import React from "react";
 import { CgWorkAlt } from "react-icons/cg";
 import { FaReact } from "react-icons/fa";
-import { LuGraduationCap } from "react-icons/lu";
 import { MdWork } from "react-icons/md";
 import TCP from "@/public/tcp.png";
-import Pokemon from "@/public/pokemon.png";
-import FileExplorer from "@/public/file-explorer.png";
 import UserManagement from "@/public/User-mgmt.png";
 import SCCalendar from "@/public/SC-Calendar.png";
 import WemindGo from "@/public/wemindgo.png";
 import Codeez from "@/public/codeez.png";
+import N8nLeadGen from "@/public/n8n-lead-gen.png";
+import N8nWebhook from "@/public/n8n-webhook.png";
 
 export const links = [
   {
@@ -40,140 +39,152 @@ export const links = [
 
 export const experiencesData = [
   {
-    title: "Web Development Training",
-    location: "SCS Indore, MP",
+    title: "Frontend Engineer",
+    location: "Whitelotus Corporation, Indore, MP",
     description:
-      "Completed a 6-month full-time training in front-end and back-end web development. Gained hands-on experience building responsive web apps using React, Node.js, Express, and MongoDB.",
-    icon: React.createElement(LuGraduationCap),
-    date: "2021",
-  },
-  {
-    title: "Full-Stack Developer",
-    location: "Leogic Technologies, Indore, MP",
-    description:
-      "Built full-stack web applications using React.js, Redux, Node.js, Express.js, and MongoDB. Developed and optimized RESTful APIs and MongoDB queries. Contributed to the Leogic Consultancy Services platform with CMS for portfolios, services, and contact management.",
-    icon: React.createElement(CgWorkAlt),
-    date: "July 2022 – June 2023",
+      "Architected wemindGo frontend from scratch with Next.js, TypeScript, and TanStack Query in a 6-member team, supporting manual invoicing and eFaktura-to-SEF (Serbian e-invoicing) sync. Standardized server-state management via TanStack Query (caching, invalidation, loading states, error boundaries). Engineered multilingual support with next-intl across Serbian, Russian, and English locales. Containerized via Docker and deployed on AWS EC2, serving static assets via S3 and images via ECR.",
+    icon: React.createElement(MdWork),
+    date: "Sep 2025 – Present",
   },
   {
     title: "Frontend Developer",
     location: "Dream Cyber Infoway, Indore, MP",
     description:
-      "Built The Credit Pros admin dashboard from scratch with RBAC authentication, visual workflow builder (React Flow), advanced search (React Query Builder), and complex form validation (React Hook Form + Zod). Integrated REST APIs using TanStack Query and RTK Query with caching and optimized data fetching.",
+      "Engineered The Credit Pros enterprise admin dashboard from scratch in an 8-member team using React.js, Next.js, TypeScript, Redux Toolkit, and Material UI with RBAC authentication. Built an interactive visual workflow builder with React Flow and dynamic query filtering with React Query Builder. Implemented schema-driven form validation with React Hook Form and Zod, managed server-state sync with RTK Query, built Codeez LMS admin dashboard, and authored unit tests with Jest.",
     icon: React.createElement(FaReact),
-    date: "July 2023 – June 2025",
+    date: "Jul 2023 – Jun 2025",
   },
   {
-    title: "Frontend Developer",
-    location: "Whitelotus Corporation, Indore, MP",
+    title: "Full-Stack Developer",
+    location: "Leogic Technologies, Indore, MP",
     description:
-      "Building wemindGo — an invoice management platform with eFaktura-to-SEF synchronization. Architected scalable frontend using Next.js, TypeScript, and TanStack Query. Implemented multilingual support (SR, RU, EN) with next-intl. Deployed via Docker on AWS EC2 with assets on S3.",
-    icon: React.createElement(MdWork),
-    date: "Sep 2025 – Present",
+      "Developed full-stack web applications end-to-end using React, Redux, Tailwind CSS, Node.js, Express.js, and MongoDB. Designed RESTful APIs and optimized MongoDB queries while building a modular CMS-backed consultancy platform for portfolios, services, and client inquiries.",
+    icon: React.createElement(CgWorkAlt),
+    date: "Jun 2022 – Jul 2023",
   },
 ] as const;
 
 export const projectsData = [
   {
-    title: "wemindGo — Invoice Platform",
+    title: "wemindGo — Serbian e-Invoicing Platform",
     description:
-      "Invoice management platform supporting manual workflows and eFaktura-to-SEF synchronization. Features multilingual support (SR, RU, EN) and full server-state management.",
-    tags: ["Next.js", "TypeScript", "TanStack Query", "next-intl", "Docker", "AWS"],
+      "Production invoice management SaaS supporting manual billing workflows and real-time eFaktura-to-SEF (Serbian government e-invoicing) synchronization. Engineered standardized TanStack Query caching, next-intl multilingual localization (Serbian, Russian, English), and Docker containerized deployment on AWS EC2 with S3 & ECR.",
+    tags: ["Next.js", "TypeScript", "TanStack Query", "next-intl", "Docker", "AWS (EC2/S3/ECR)"],
     imageUrl: WemindGo,
     liveUrl: "https://app.wemind-go.com",
     gitUrl: "",
     featured: true,
     company: "Whitelotus Corp",
+    category: "Enterprise SaaS",
   },
   {
-    title: "The Credit Pros — Admin Dashboard",
+    title: "The Credit Pros — Enterprise Admin Dashboard",
     description:
-      "Enterprise admin dashboard with RBAC authentication, visual workflow builder, advanced query-based search, and robust form validation for critical business workflows.",
-    tags: ["Next.js", "TypeScript", "Redux Toolkit", "RTK Query", "Material UI", "React Flow", "Zod"],
+      "Mission-critical enterprise dashboard engineered in an 8-member team. Features granular RBAC authentication, an interactive visual workflow builder with React Flow, dynamic query filtering with React Query Builder, and type-safe form validation using React Hook Form + Zod with RTK Query synchronization.",
+    tags: ["React Flow", "React Query Builder", "Next.js", "TypeScript", "Redux Toolkit", "RTK Query", "Material UI", "Zod"],
     imageUrl: TCP,
     liveUrl: "https://portal.dev.thecreditpros.com",
     gitUrl: "",
     featured: true,
     company: "Dream Cyber Infoway",
+    category: "Enterprise SaaS",
   },
   {
-    title: "Codeez — Learning Management Dashboard",
+    title: "Lead Generation Automation Agent",
     description:
-      "Internal admin dashboard covering course management, leads, trainers, comments, and reviews. Built as an internal tool at Dream Cyber Infoway.",
-    tags: ["Next.js", "Redux", "Tailwind CSS", "Node.js", "Express", "Prisma", "MongoDB"],
+      "Autonomous n8n workflow agent extracting targeted business leads from Google Maps. Implements automated schema normalization with Zod, logs deduplicated structured records to Google Sheets, and triggers dynamic personalized cold email outreach sequences.",
+    tags: ["n8n", "Workflow Automation", "Google Maps API", "Google Sheets", "Email Outreach", "Webhooks"],
+    imageUrl: N8nLeadGen,
+    liveUrl: "",
+    gitUrl: "https://github.com/Raman-Nagar",
+    featured: true,
+    company: "AI & Automations",
+    category: "AI & Automation",
+  },
+  {
+    title: "Webhook Form Automation Pipeline",
+    description:
+      "Event-driven n8n workflow pipeline triggered by form-submission webhooks. Features cryptographic payload authentication, condition-based branching logic, downstream REST API routing, and instant team alerting under 50ms latency.",
+    tags: ["n8n", "Event-Driven", "Webhooks", "REST APIs", "Payload Validation", "Automation"],
+    imageUrl: N8nWebhook,
+    liveUrl: "",
+    gitUrl: "https://github.com/Raman-Nagar",
+    featured: true,
+    company: "AI & Automations",
+    category: "AI & Automation",
+  },
+  {
+    title: "Codeez — LMS Admin Dashboard",
+    description:
+      "Internal LMS enterprise admin portal covering course management, lead lifecycles, trainer allocations, student reviews, and moderation. Full-stack implementation with Next.js, Redux, Tailwind CSS, Node.js, Express, Prisma, and MongoDB.",
+    tags: ["Next.js", "Redux Toolkit", "Tailwind CSS", "Node.js", "Express", "Prisma", "MongoDB"],
     imageUrl: Codeez,
     liveUrl: "",
     gitUrl: "",
     featured: false,
     company: "Dream Cyber Infoway",
+    category: "Enterprise SaaS",
   },
   {
     title: "Role-based User Management (RBAC)",
     description:
-      "Full authentication flow with profile management, role-based UI, and email verification. Built with React, TypeScript, ShadCN UI, TanStack Query, React Hook Form, and Zod.",
+      "Production-ready authentication system featuring user profile controls, role-based UI rendering, session guards, and email verification. Built with React, TypeScript, ShadCN UI, TanStack Query, React Hook Form, and Zod.",
     tags: ["React.js", "TypeScript", "ShadCN UI", "TanStack Query", "React Hook Form", "Zod"],
     imageUrl: UserManagement,
     liveUrl: "https://user-management-frontend-swart.vercel.app/",
     gitUrl: "https://github.com/Raman-Nagar/user-management-frontend",
     featured: false,
-    company: "",
+    company: "Open Source",
+    category: "Open Source",
   },
   {
     title: "Social Media Content Calendar",
     description:
-      "Schedule social media posts across multiple dates with filtering by category and post metrics tracking. Export the calendar to Excel for detailed reporting.",
-    tags: ["React", "Next.js", "Tailwind", "Radix UI"],
+      "Interactive social media publishing calendar supporting multi-date scheduling, category filters, engagement metric tracking, and instant Excel report exports.",
+    tags: ["React", "Next.js", "Tailwind CSS", "Radix UI", "Excel Export"],
     imageUrl: SCCalendar,
     liveUrl: "https://social-media-content-calendar-seven.vercel.app",
     gitUrl: "https://github.com/Raman-Nagar/social-media-content-calendar",
     featured: false,
-    company: "",
-  },
-  {
-    title: "Pokémon Search App",
-    description:
-      "Browse, search, filter by type, and favorite Pokémon using the official PokéAPI. Built with Next.js 15 and TypeScript.",
-    tags: ["TypeScript", "React", "Next.js", "Tailwind", "PokéAPI v2"],
-    imageUrl: Pokemon,
-    liveUrl: "https://stackblitz.com/~/github.com/Raman-Nagar/Pokemon-Searech-App",
-    gitUrl: "https://github.com/Raman-Nagar/Pokemon-Searech-App",
-    featured: false,
-    company: "",
-  },
-  {
-    title: "File Explorer App",
-    description:
-      "A VS Code-style file explorer where you can create, rename, and delete any nested file or folder.",
-    tags: ["JavaScript", "React", "React Redux", "Tailwind"],
-    imageUrl: FileExplorer,
-    liveUrl: "https://stackblitz.com/~/github.com/Raman-Nagar/file-explorer",
-    gitUrl: "https://github.com/Raman-Nagar/file-explorer",
-    featured: false,
-    company: "",
+    company: "Open Source",
+    category: "Open Source",
   },
 ] as const;
 
 export const skillsData = [
-  "HTML",
-  "CSS",
-  "JavaScript",
+  "JavaScript (ES6+)",
   "TypeScript",
-  "React",
+  "React.js",
   "Next.js",
-  "Redux",
-  "RTK Query",
+  "React Flow",
+  "React Query Builder",
   "TanStack Query",
+  "Redux Toolkit",
+  "RTK Query",
   "React Hook Form",
   "Zod",
-  "Tailwind",
+  "next-intl",
+  "Tailwind CSS",
   "Material UI",
   "ShadCN UI",
   "Node.js",
-  "NestJS",
-  "Express",
+  "Express.js",
   "MongoDB",
+  "Mongoose",
   "Prisma",
+  "REST APIs",
+  "RBAC",
   "Docker",
-  "AWS",
+  "AWS (EC2, ECR, S3)",
+  "Jest",
   "Git",
+  "GitHub Actions",
+  "GitLab CI",
+  "n8n Workflow Automation",
+  "Cursor",
+  "Claude",
+  "OpenAI Codex",
+  "Webhooks",
+  "Postman",
+  "Figma",
 ] as const;

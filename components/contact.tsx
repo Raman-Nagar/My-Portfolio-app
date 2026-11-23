@@ -23,24 +23,34 @@ export default function Contact() {
         opacity: 1,
       }}
       transition={{
-        duration: 1,
+        duration: 0.8,
       }}
       viewport={{
         once: true,
       }}
     >
-      <SectionHeading>Contact me</SectionHeading>
+      <SectionHeading>Get in touch</SectionHeading>
 
-      <p className="text-gray-700 -mt-6 dark:text-white/80">
-        Please contact me directly at{" "}
-        <a className="underline" href="mailto:ramannagar08082000@gmail.com">
-          ramannagar08082000@gmail.com
+      <p className="text-gray-600 dark:text-slate-300 -mt-6 text-sm sm:text-base leading-relaxed px-4">
+        I&apos;m currently open to Senior Frontend, React/Next.js, and Full-Stack opportunities. Contact me directly at{" "}
+        <a
+          className="underline font-semibold text-[#6366f1] dark:text-indigo-400 hover:text-indigo-600 dark:hover:text-indigo-300"
+          href="mailto:ramannagar08082000@gmail.com"
+        >
+          Email
         </a>{" "}
-        or through this form.
+        or call{" "}
+        <a
+          className="underline font-semibold text-[#6366f1] dark:text-indigo-400 hover:text-indigo-600 dark:hover:text-indigo-300"
+          href="tel:+918770283974"
+        >
+          +91 8770283974
+        </a>
+        .
       </p>
 
       <form
-        className="mt-10 flex flex-col gap-3"
+        className="mt-8 flex flex-col gap-3.5 px-4"
         action={async (formData) => {
           const { error } = await sendEmail(formData);
 
@@ -50,22 +60,22 @@ export default function Contact() {
           }
 
           toast.success(
-            "Thanks for reaching out! I'll get back to you shortly."
+            "Thanks for reaching out! I'll get back to you promptly."
           );
         }}
       >
         <input
-          className="h-14 px-4 rounded-xl bg-white/70 dark:bg-slate-800/50 border border-white/60 dark:border-slate-700/50 backdrop-blur-md text-gray-900 dark:text-white placeholder:text-gray-400 dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-[#6366f1]/50 focus:border-[#6366f1]/50 transition-all shadow-sm"
+          className="h-14 px-4 rounded-xl bg-white/70 dark:bg-slate-800/60 border border-black/10 dark:border-slate-700/60 backdrop-blur-md text-gray-900 dark:text-white placeholder:text-gray-400 dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-[#6366f1]/50 focus:border-[#6366f1]/50 transition-all shadow-sm text-sm"
           name="senderEmail"
           type="email"
           required
           maxLength={500}
-          placeholder="Your email"
+          placeholder="Your email address"
         />
         <textarea
-          className="rounded-xl bg-white/70 dark:bg-slate-800/50 border border-white/60 dark:border-slate-700/50 backdrop-blur-md p-4 text-gray-900 dark:text-white placeholder:text-gray-400 dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-[#6366f1]/50 focus:border-[#6366f1]/50 transition-all shadow-sm resize-none"
+          className="rounded-xl bg-white/70 dark:bg-slate-800/60 border border-black/10 dark:border-slate-700/60 backdrop-blur-md p-4 text-gray-900 dark:text-white placeholder:text-gray-400 dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-[#6366f1]/50 focus:border-[#6366f1]/50 transition-all shadow-sm resize-none text-sm"
           name="message"
-          placeholder="Your message"
+          placeholder="Your message (project details, job opportunity, or inquiry)..."
           required
           rows={4}
           maxLength={5000}
