@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useRef } from "react";
 import SectionHeading from "./section-heading";
 import { motion } from "framer-motion";
 import { useSectionInView } from "@/lib/hooks";
@@ -10,6 +10,7 @@ import toast from "react-hot-toast";
 
 export default function Contact() {
   const { ref } = useSectionInView("Contact");
+  const formRef = useRef<HTMLFormElement>(null);
 
   return (
     <motion.section
@@ -37,7 +38,7 @@ export default function Contact() {
           className="underline font-semibold text-[#6366f1] dark:text-indigo-400 hover:text-indigo-600 dark:hover:text-indigo-300"
           href="mailto:ramannagar08082000@gmail.com"
         >
-          Email
+          ramannagar08082000@gmail.com
         </a>{" "}
         or call{" "}
         <a
@@ -50,18 +51,20 @@ export default function Contact() {
       </p>
 
       <form
+        ref={formRef}
         className="mt-8 flex flex-col gap-3.5 px-4"
         action={async (formData) => {
           const { error } = await sendEmail(formData);
 
           if (error) {
-            toast.error(error);
+            toast.error(error, { duration: 6000 });
             return;
           }
 
           toast.success(
             "Thanks for reaching out! I'll get back to you promptly."
           );
+          formRef.current?.reset();
         }}
       >
         <input
