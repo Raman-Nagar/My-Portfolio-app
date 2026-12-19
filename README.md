@@ -1,33 +1,44 @@
-# My Portfolio App
+# Raman Nagar — Developer Portfolio
 
-This is the official frontend implementation of the **Portfolio App** website, built with **Next.js**, **JavaScript**, and **Tailwind CSS**
+The personal portfolio website of **Raman Nagar**, a frontend-focused full-stack developer building responsive web applications, SaaS dashboards, admin portals, and API-integrated products.
 
-## 🚀 Live Demo
+## Live Website
 
-🔗 [View Deployed Site](https://my-portfolio-app-wheat-one.vercel.app/)
+- Portfolio: https://www.ramannagar.in
+- Alternate deployment: https://my-portfolio-app-wheat-one.vercel.app/
 
----
+## Tech Stack
 
-## 🧰 Tech Stack
+- **Framework:** Next.js 16 (App Router)
+- **Language:** TypeScript
+- **UI:** React 19
+- **Styling:** Tailwind CSS 3.3
+- **Animation:** Framer Motion
+- **Icons:** React Icons
+- **Other:** Nodemailer, React Hot Toast, React Intersection Observer, React Type Animation
 
-- **Framework:** Next.js (App Router)
-- **Language:** JavaScript
-- **Styling:** Tailwind CSS
-- **Build Tool:** Vite *(selected for faster HMR and lightweight config)*
-- **State Management:** Context API *(sufficient for the current app complexity)*
-- **Icons & Animations:** React Icons
-
----
-
-## 📦 Project Setup
+## Local Development
 
 ```bash
-# Clone the repo
 git clone https://github.com/Raman-Nagar/My-Portfolio-app.git
 cd My-Portfolio-app
-
-# Install dependencies
 npm install
-
-# Run the dev server
 npm run dev
+```
+
+Open http://localhost:3000.
+
+## Production
+
+```bash
+npm run build
+npm start
+```
+
+The application is deployed on Vercel. Environment variables required for contact-form email delivery should be configured in the deployment environment and must never be committed to the repository.
+
+## About
+
+I focus on building clean, maintainable interfaces with React, Next.js, TypeScript, and modern frontend tooling. My work includes SaaS dashboards, role-based interfaces, complex forms, workflow-oriented UIs, and API integrations.
+
+For professional enquiries, please use the contact details on the portfolio website.
