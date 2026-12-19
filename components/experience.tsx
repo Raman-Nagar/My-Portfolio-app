@@ -1,74 +1,114 @@
 "use client";
 
 import React from "react";
-import SectionHeading from "./section-heading";
+import Link from "next/link";
+import { motion } from "framer-motion";
+import { HiArrowUpRight } from "react-icons/hi2";
 import { experiencesData } from "@/lib/data";
 import { useSectionInView } from "@/lib/hooks";
-import { motion } from "framer-motion";
+import SectionHeading from "./section-heading";
 
 export default function Experience() {
-  const { ref } = useSectionInView("Experience");
+  const { ref } = useSectionInView("Experience", 0.2);
 
   return (
-    <section id="experience" ref={ref} className="scroll-mt-28 mb-28 sm:mb-40">
-      <SectionHeading>My experience</SectionHeading>
+    <section
+      id="experience"
+      ref={ref}
+      className="py-20 sm:py-28 scroll-mt-20 border-b border-line"
+    >
+      <div className="mx-auto max-w-6xl px-6 sm:px-10">
+        <SectionHeading
+          eyebrow="Experience"
+          title="Professional employment history."
+          description="Full-time engineering roles building production web applications, enterprise admin portals, and full-stack platforms — distinct from my independent freelance work."
+          align="between"
+          action={
+            <Link href="/resume" className="btn-secondary">
+              View Full Resume
+            </Link>
+          }
+        />
 
-      <div className="relative max-w-[42rem] mx-auto">
-        {/* vertical line */}
-        <div className="absolute left-6 top-0 bottom-0 w-px bg-gradient-to-b from-[#6366f1] via-[#8b5cf6] to-transparent" />
+        <div className="divide-y divide-line border-y border-line">
+          {experiencesData.map((role, index) => (
+            <motion.article
+              key={`${role.company}-${role.date}`}
+              className="py-10 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10"
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: "some" }}
+              transition={{
+                duration: 0.45,
+                delay: index * 0.05,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+            >
+              {/* Left metadata */}
+              <div className="lg:col-span-4">
+                <p className="text-sm font-medium text-ink">{role.date}</p>
+                <p className="mt-1 text-sm text-accent font-medium">
+                  {role.company}
+                </p>
+                <p className="mt-0.5 text-xs text-ink-muted">{role.location}</p>
+                {role.current && (
+                  <span className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-line bg-surface-elevated px-2.5 py-0.5 text-[0.68rem] font-medium text-ink">
+                    <span
+                      aria-hidden="true"
+                      className="h-1.5 w-1.5 rounded-full bg-emerald-600 dark:bg-emerald-400"
+                    />
+                    Current role
+                  </span>
+                )}
+              </div>
 
-        <div className="flex flex-col gap-6">
-          {experiencesData.map((item, index) => {
-            const isCurrent = item.date.includes("Present");
-            return (
-              <motion.div
-                key={index}
-                className="relative pl-16"
-                initial={{ opacity: 0, x: -30 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.1, duration: 0.5, ease: "easeOut" }}
-              >
-                {/* icon dot */}
-                <div
-                  className={`absolute left-0 top-5 w-12 h-12 rounded-full flex items-center justify-center text-lg z-10 shadow-lg
-                    ${isCurrent
-                      ? "bg-[#6366f1] text-white shadow-indigo-500/40"
-                      : "bg-white dark:bg-slate-800 text-[#6366f1] border-2 border-[#6366f1]/30 dark:border-indigo-500/30"
-                    }`}
-                >
-                  {item.icon}
+              {/* Right details */}
+              <div className="lg:col-span-8">
+                <h3 className="font-display text-2xl font-medium text-ink tracking-tight">
+                  {role.title}
+                </h3>
+                <p className="mt-3 text-sm sm:text-base text-ink-muted leading-relaxed">
+                  {role.summary}
+                </p>
+
+                <ul className="mt-5 space-y-2">
+                  {role.highlights.map((item) => (
+                    <li
+                      key={item}
+                      className="flex items-start gap-3 text-sm text-ink leading-relaxed"
+                    >
+                      <span
+                        aria-hidden="true"
+                        className="mt-2 h-1 w-1 rounded-full bg-accent shrink-0"
+                      />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                <div className="mt-6 flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-line">
+                  <p className="text-xs text-ink-muted">
+                    {role.stack.join(" · ")}
+                  </p>
+
+                  {role.caseStudySlugs && role.caseStudySlugs.length > 0 && (
+                    <div className="flex flex-wrap items-center gap-4">
+                      {role.caseStudySlugs.map((cs) => (
+                        <Link
+                          key={cs.slug}
+                          href={`/work/${cs.slug}`}
+                          className="inline-flex items-center gap-1 text-xs font-medium text-ink hover:text-accent transition-colors"
+                        >
+                          {cs.label}
+                          <HiArrowUpRight size={13} />
+                        </Link>
+                      ))}
+                    </div>
+                  )}
                 </div>
-
-                {/* card */}
-                <div
-                  className={`glass-card rounded-2xl p-5 transition-all duration-300 hover:shadow-[0_0_30px_rgba(99,102,241,0.15)]
-                    ${isCurrent ? "border-[#6366f1]/40 dark:border-indigo-500/40" : ""}`}
-                >
-                  <div className="flex items-start justify-between gap-2 flex-wrap mb-1">
-                    <h3 className="font-display font-bold text-base text-gray-900 dark:text-white">
-                      {item.title}
-                    </h3>
-                    {isCurrent && (
-                      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[0.65rem] font-bold uppercase tracking-wider bg-[#6366f1] text-white shrink-0">
-                        <span className="h-1.5 w-1.5 rounded-full bg-white animate-pulse" />
-                        Current
-                      </span>
-                    )}
-                  </div>
-                  <p className="text-xs font-semibold text-[#6366f1] dark:text-indigo-400 mb-1">
-                    {item.location}
-                  </p>
-                  <p className="text-xs text-gray-400 dark:text-slate-500 mb-3 font-medium">
-                    {item.date}
-                  </p>
-                  <p className="text-sm text-gray-600 dark:text-white/70 leading-relaxed">
-                    {item.description}
-                  </p>
-                </div>
-              </motion.div>
-            );
-          })}
+              </div>
+            </motion.article>
+          ))}
         </div>
       </div>
     </section>

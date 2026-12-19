@@ -1,22 +1,25 @@
-import About from "@/components/about";
-import Contact from "@/components/contact";
-import Experience from "@/components/experience";
 import Intro from "@/components/intro";
+import CredibilityStrip from "@/components/credibility-strip";
 import Projects from "@/components/projects";
-import SectionDivider from "@/components/section-divider";
+import Services from "@/components/services";
+import Process from "@/components/process";
+import Experience from "@/components/experience";
+import About from "@/components/about";
 import Skills from "@/components/skills";
-import PageWrapper from "@/components/page-wrapper";
+import Contact from "@/components/contact";
 
 export default function Home() {
   return (
-    <PageWrapper>
+    <main id="main-content">
       <Intro />
-      <SectionDivider />
-      <About />
+      <CredibilityStrip />
       <Projects />
-      <Skills />
+      <Services />
+      <Process />
       <Experience />
+      <About />
+      <Skills />
       <Contact />
-    </PageWrapper>
+    </main>
   );
 }

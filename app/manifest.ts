@@ -2,14 +2,14 @@ import { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Raman Nagar | Frontend Engineer",
+    name: "Raman Nagar — Frontend Engineer & Independent Web Developer",
     short_name: "Raman Nagar",
     description:
-      "Frontend Engineer with 4 years of experience building enterprise web apps, admin dashboards, and scalable UIs using React, Next.js, TypeScript, and Redux Toolkit.",
+      "Frontend Engineer & Independent Web Developer specializing in React, Next.js, TypeScript, enterprise SaaS interfaces, and premium business websites.",
     start_url: "/",
     display: "standalone",
-    background_color: "#0a0f1e",
-    theme_color: "#6366f1",
+    background_color: "#faf9f6",
+    theme_color: "#b4532a",
     orientation: "portrait",
     icons: [
       {

@@ -1,74 +1,191 @@
 "use client";
 
 import React, { useState } from "react";
-import SectionHeading from "./section-heading";
-import { projectsData } from "@/lib/data";
-import Project from "./project";
+import Link from "next/link";
+import clsx from "clsx";
+import { HiArrowUpRight } from "react-icons/hi2";
+import { enterpriseCaseStudies, projectsData } from "@/lib/data";
 import { useSectionInView } from "@/lib/hooks";
-import { motion } from "framer-motion";
+import SectionHeading from "./section-heading";
+import ProjectCard from "./project";
 
-const tabs = [
+const filters = [
   "All",
-  "Featured",
-  "Enterprise SaaS",
-  "AI & Automation",
-  "Open Source",
+  "SaaS & Web Applications",
+  "Business Websites & Digital Experiences",
 ] as const;
-type Tab = (typeof tabs)[number];
+
+type Filter = (typeof filters)[number];
 
 export default function Projects() {
-  const { ref } = useSectionInView("Projects", 0.5);
-  const [activeTab, setActiveTab] = useState<Tab>("All");
+  const { ref } = useSectionInView("Work", 0.15);
+  const [activeFilter, setActiveFilter] = useState<Filter>("All");
 
-  const filtered = projectsData.filter((p) => {
-    if (activeTab === "All") return true;
-    if (activeTab === "Featured") return p.featured;
-    if (activeTab === "Enterprise SaaS") return p.category === "Enterprise SaaS";
-    if (activeTab === "AI & Automation") return p.category === "AI & Automation";
-    if (activeTab === "Open Source") return p.category === "Open Source";
-    return true;
-  });
+  const saasProjects = projectsData.filter(
+    (p) => p.category === "SaaS & Web Applications"
+  );
+  const webProjects = projectsData.filter(
+    (p) => p.category === "Business Websites & Digital Experiences"
+  );
+
+  const showSaas =
+    activeFilter === "All" || activeFilter === "SaaS & Web Applications";
+  const showWeb =
+    activeFilter === "All" ||
+    activeFilter === "Business Websites & Digital Experiences";
 
   return (
-    <section ref={ref} id="projects" className="scroll-mt-28 mb-28 w-full max-w-[56rem]">
-      <SectionHeading>Featured projects</SectionHeading>
-
-      {/* category filter tabs */}
-      <div className="flex justify-center mb-10 overflow-x-auto px-2">
-        <div className="relative flex items-center gap-1 p-1 rounded-full glass-card max-w-full">
-          {tabs.map((tab) => (
-            <button
-              key={tab}
-              onClick={() => setActiveTab(tab)}
-              className={`relative px-4 py-1.5 text-xs sm:text-sm font-medium rounded-full transition-colors duration-200 z-10 whitespace-nowrap
-                ${
-                  activeTab === tab
-                    ? "text-white"
-                    : "text-gray-500 dark:text-slate-400 hover:text-gray-900 dark:hover:text-white"
-                }`}
+    <section
+      ref={ref}
+      id="work"
+      className="py-20 sm:py-28 scroll-mt-20 border-b border-line"
+    >
+      <div className="mx-auto max-w-6xl px-6 sm:px-10">
+        <SectionHeading
+          eyebrow="Selected Work"
+          title="Products, applications & website concepts."
+          description="A curated selection of independent products, functional web applications, and business website previews. Each item clearly states its real status and role."
+          align="between"
+          action={
+            <div
+              role="tablist"
+              aria-label="Filter projects by category"
+              className="inline-flex flex-wrap gap-1.5"
             >
-              {activeTab === tab && (
-                <motion.span
-                  layoutId="activeTab"
-                  className="absolute inset-0 rounded-full bg-[#6366f1] shadow-lg shadow-indigo-500/30"
-                  transition={{ type: "spring", stiffness: 380, damping: 30 }}
-                />
-              )}
-              <span className="relative z-10">{tab}</span>
-            </button>
-          ))}
-        </div>
-      </div>
+              {filters.map((filter) => {
+                const isSelected = activeFilter === filter;
+                const shortLabel =
+                  filter === "Business Websites & Digital Experiences"
+                    ? "Business Websites"
+                    : filter;
+                return (
+                  <button
+                    key={filter}
+                    role="tab"
+                    type="button"
+                    aria-selected={isSelected}
+                    onClick={() => setActiveFilter(filter)}
+                    className={clsx(
+                      "rounded-full px-4 py-1.5 text-xs sm:text-sm font-medium transition-colors border",
+                      isSelected
+                        ? "bg-ink text-paper border-ink"
+                        : "bg-transparent text-ink-muted border-line hover:border-ink/40 hover:text-ink"
+                    )}
+                  >
+                    {shortLabel}
+                  </button>
+                );
+              })}
+            </div>
+          }
+        />
 
-      <div className="flex flex-col gap-6 sm:gap-8">
-        {filtered.map((project, index) => (
-          <Project key={project.title} {...project} index={index} />
-        ))}
-        {filtered.length === 0 && (
-          <p className="text-center text-gray-400 dark:text-slate-500 py-12">
-            No projects in this category yet.
-          </p>
+        {/* Category 1: SaaS & Web Applications */}
+        {showSaas && (
+          <div className="mb-16 last:mb-0">
+            <div className="mb-8 flex items-baseline justify-between border-b border-line pb-3">
+              <h3 className="font-display text-xl sm:text-2xl font-medium text-ink">
+                SaaS &amp; Web Applications
+              </h3>
+              <span className="text-xs text-ink-muted">
+                {saasProjects.length} projects
+              </span>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-14">
+              {saasProjects.map((project, index) => (
+                <ProjectCard
+                  key={project.slug}
+                  project={project}
+                  index={index}
+                />
+              ))}
+            </div>
+          </div>
         )}
+
+        {/* Category 2: Business Websites & Digital Experiences */}
+        {showWeb && (
+          <div className={showSaas ? "pt-12 border-t border-line" : ""}>
+            <div className="mb-8 flex items-baseline justify-between border-b border-line pb-3">
+              <h3 className="font-display text-xl sm:text-2xl font-medium text-ink">
+                Business Websites &amp; Digital Experiences
+              </h3>
+              <span className="text-xs text-ink-muted">
+                {webProjects.length} projects
+              </span>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-14">
+              {webProjects.map((project, index) => (
+                <ProjectCard
+                  key={project.slug}
+                  project={project}
+                  index={index}
+                />
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* Dedicated Professional Experience Case Studies band */}
+        <div className="mt-24 pt-16 border-t border-line">
+          <div className="max-w-2xl mb-10">
+            <p className="editorial-label mb-3 flex items-center gap-2">
+              <span
+                aria-hidden="true"
+                className="inline-block h-[1px] w-5 bg-accent"
+              />
+              Professional Employment
+            </p>
+            <h3 className="font-display text-2xl sm:text-3xl font-medium tracking-tightest text-ink">
+              Experience-Based Enterprise Case Studies
+            </h3>
+            <p className="mt-3 text-sm sm:text-base text-ink-muted leading-relaxed">
+              Team-developed commercial systems I contributed to during my
+              full-time roles. Presented without proprietary source code,
+              confidential dashboards, or private client data.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {enterpriseCaseStudies.map((study) => (
+              <article
+                key={study.slug}
+                className="flex flex-col justify-between rounded-xl border border-line bg-surface-elevated p-6 transition-colors hover:border-ink/30"
+              >
+                <div>
+                  <p className="text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-accent">
+                    {study.organization}
+                  </p>
+                  <h4 className="mt-2 font-display text-xl font-medium text-ink leading-snug">
+                    <Link
+                      href={`/work/${study.slug}`}
+                      className="hover:text-accent transition-colors"
+                    >
+                      {study.title}
+                    </Link>
+                  </h4>
+                  <p className="mt-1 text-xs text-ink-muted">{study.timeline}</p>
+                  <p className="mt-3 text-sm text-ink-muted leading-relaxed">
+                    {study.summary}
+                  </p>
+                </div>
+
+                <div className="mt-6 pt-4 border-t border-line flex items-center justify-between">
+                  <span className="text-xs text-ink-muted">
+                    Experience Case Study
+                  </span>
+                  <Link
+                    href={`/work/${study.slug}`}
+                    className="inline-flex items-center gap-1 text-sm font-medium text-ink hover:text-accent transition-colors"
+                  >
+                    Read
+                    <HiArrowUpRight size={14} />
+                  </Link>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
       </div>
     </section>
   );

@@ -1,226 +1,131 @@
 "use client";
 
 import Image from "next/image";
-import React, { useState } from "react";
-import { motion, useMotionValue, useTransform, useSpring } from "framer-motion";
 import Link from "next/link";
-import { BsArrowRight, BsLinkedin } from "react-icons/bs";
-import { HiDownload } from "react-icons/hi";
-import { FaGithubSquare } from "react-icons/fa";
-import { HiLocationMarker } from "react-icons/hi";
-import { FiCopy, FiCheck } from "react-icons/fi";
-import { TypeAnimation } from "react-type-animation";
+import React from "react";
+import { motion } from "framer-motion";
+import { HiArrowRight, HiArrowDown } from "react-icons/hi";
 import { useSectionInView } from "@/lib/hooks";
 import { useActiveSectionContext } from "@/context/active-section-context";
-import toast from "react-hot-toast";
-import DP from "../public/my-dp.png";
+import { SITE } from "@/lib/data";
+import DP from "@/public/my-dp.png";
 
 export default function Intro() {
-  const { ref } = useSectionInView("Home", 0.5);
+  const { ref } = useSectionInView("Home", 0.4);
   const { setActiveSection, setTimeOfLastClick } = useActiveSectionContext();
-  const [copied, setCopied] = useState(false);
 
-  const mouseX = useMotionValue(0);
-  const mouseY = useMotionValue(0);
-  const rotateX = useSpring(useTransform(mouseY, [-60, 60], [12, -12]), {
-    stiffness: 200,
-    damping: 20,
-  });
-  const rotateY = useSpring(useTransform(mouseX, [-60, 60], [-12, 12]), {
-    stiffness: 200,
-    damping: 20,
-  });
-
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    mouseX.set(e.clientX - rect.left - rect.width / 2);
-    mouseY.set(e.clientY - rect.top - rect.height / 2);
-  };
-
-  const handleMouseLeave = () => {
-    mouseX.set(0);
-    mouseY.set(0);
-  };
-
-  const copyEmail = async () => {
-    const email = "ramannagar08082000@gmail.com";
-    try {
-      await navigator.clipboard.writeText(email);
-      setCopied(true);
-      toast.success("Email copied to clipboard!");
-      setTimeout(() => setCopied(false), 2500);
-    } catch {
-      toast.error("Failed to copy email.");
-    }
+  const navigateTo = (section: "Contact" | "Work") => {
+    setActiveSection(section);
+    setTimeOfLastClick(Date.now());
   };
 
   return (
     <section
       ref={ref}
       id="home"
-      className="mb-28 max-w-[56rem] text-center sm:mb-0 scroll-mt-[100rem]"
+      className="pt-28 pb-16 sm:pt-36 sm:pb-24 scroll-mt-24"
     >
-      {/* profile photo with 3D tilt + spinning gradient ring */}
-      <div className="flex items-center justify-center mb-6">
-        <motion.div
-          className="relative cursor-pointer"
-          style={{
-            rotateX,
-            rotateY,
-            transformStyle: "preserve-3d",
-            perspective: 800,
-          }}
-          onMouseMove={handleMouseMove}
-          onMouseLeave={handleMouseLeave}
-          initial={{ opacity: 0, scale: 0 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ type: "tween", duration: 0.3 }}
-        >
-          {/* glow behind photo */}
-          <div className="absolute inset-0 rounded-full bg-indigo-500/30 blur-2xl scale-150 -z-10" />
-          {/* spinning gradient ring */}
-          <div className="absolute inset-0 rounded-full photo-ring p-[3px] -m-[3px]" />
-          {/* gap ring */}
-          <div className="absolute inset-0 rounded-full bg-white dark:bg-[#0a0f1e] scale-[1.04]" />
-          <Image
-            src={DP}
-            alt="Raman Nagar — Frontend Engineer"
-            width={192}
-            height={192}
-            quality={95}
-            priority={true}
-            className="relative h-44 w-44 rounded-full object-cover border-4 border-white dark:border-[#0a0f1e] shadow-2xl"
-          />
-          {/* availability green dot */}
-          <motion.span
-            className="absolute bottom-3 right-3 h-4 w-4 rounded-full bg-emerald-400 border-2 border-white dark:border-[#0a0f1e] shadow-md"
-            initial={{ scale: 0 }}
-            animate={{ scale: 1 }}
-            transition={{ delay: 0.4, type: "spring", stiffness: 200 }}
-            title="Available for opportunities"
-          />
-        </motion.div>
+      <div className="mx-auto max-w-6xl px-6 sm:px-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+          {/* Editorial copy */}
+          <motion.div
+            className="lg:col-span-7 xl:col-span-8"
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <p className="editorial-label flex items-center gap-2.5 mb-6">
+              <span
+                aria-hidden="true"
+                className="inline-block h-[1px] w-6 bg-accent"
+              />
+              {SITE.name} — Independent Developer &amp; Frontend Engineer
+            </p>
+
+            <h1 className="font-display text-[2.6rem] sm:text-5xl lg:text-[4rem] xl:text-[4.35rem] font-medium leading-[1.04] tracking-tightest text-ink">
+              Building Digital Experiences That Move Businesses Forward.
+            </h1>
+
+            <p className="mt-7 max-w-xl text-base sm:text-lg text-ink-muted leading-relaxed">
+              {SITE.supportingStatement}
+            </p>
+
+            <div className="mt-9 flex flex-wrap items-center gap-3.5">
+              <Link
+                href="#contact"
+                onClick={() => navigateTo("Contact")}
+                className="btn-primary group"
+              >
+                Start a Project
+                <HiArrowRight
+                  size={16}
+                  className="transition-transform group-hover:translate-x-0.5"
+                />
+              </Link>
+
+              <Link
+                href="#work"
+                onClick={() => navigateTo("Work")}
+                className="btn-secondary group"
+              >
+                Explore My Work
+                <HiArrowDown
+                  size={15}
+                  className="opacity-70 transition-transform group-hover:translate-y-0.5"
+                />
+              </Link>
+
+              <Link
+                href="/resume"
+                className="px-3 py-2 text-sm font-medium text-ink-muted hover:text-ink transition-colors underline underline-offset-4 decoration-line hover:decoration-accent"
+              >
+                Resume
+              </Link>
+            </div>
+
+            <p className="mt-8 text-xs text-ink-muted tracking-wide">
+              React · Next.js · TypeScript · Enterprise SaaS · Business Websites
+              <span className="mx-2 text-line">|</span>
+              {SITE.location}
+            </p>
+          </motion.div>
+
+          {/* Authentic portrait */}
+          <motion.div
+            className="lg:col-span-5 xl:col-span-4 flex lg:justify-end"
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{
+              duration: 0.65,
+              delay: 0.1,
+              ease: [0.22, 1, 0.36, 1],
+            }}
+          >
+            <figure className="w-full max-w-[19rem] sm:max-w-[21rem] lg:max-w-full">
+              <div className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl border border-line bg-[#f4f3ef] dark:bg-[#1f1e1b]">
+                <Image
+                  src={DP}
+                  alt="Portrait of Raman Nagar, Frontend Engineer and Independent Web Developer"
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 336px, 380px"
+                  className="object-cover object-top"
+                />
+              </div>
+              <figcaption className="mt-3 flex items-center justify-between text-xs text-ink-muted">
+                <span>Raman Nagar</span>
+                <span className="flex items-center gap-1.5">
+                  <span
+                    aria-hidden="true"
+                    className="h-1.5 w-1.5 rounded-full bg-emerald-600 dark:bg-emerald-400"
+                  />
+                  Open to select projects &amp; roles
+                </span>
+              </figcaption>
+            </figure>
+          </motion.div>
+        </div>
       </div>
-
-      {/* availability badge + location */}
-      <motion.div
-        className="flex items-center justify-center gap-3 mb-5 flex-wrap"
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.2 }}
-      >
-        <span className="badge bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 font-medium">
-          <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
-          Available for Senior & Full-Stack Frontend Roles
-        </span>
-        <span className="badge bg-gray-100 text-gray-700 dark:bg-white/10 dark:text-gray-300 border border-gray-200 dark:border-white/10">
-          <HiLocationMarker className="text-accent" />
-          Indore, India
-        </span>
-      </motion.div>
-
-      {/* heading */}
-      <motion.div
-        className="mb-7 px-4"
-        initial={{ opacity: 0, y: 40 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.1 }}
-      >
-        <h1 className="font-display text-5xl sm:text-7xl font-black leading-tight mb-3 tracking-tight">
-          Hi, I&apos;m <span className="gradient-text">Raman Nagar</span> 👋
-        </h1>
-        <div className="text-xl sm:text-2xl font-display font-semibold text-gray-700 dark:text-gray-200 h-9">
-          <TypeAnimation
-            sequence={[
-              "Frontend Engineer",
-              2200,
-              "React & Next.js Architect",
-              2200,
-              "TypeScript Specialist",
-              2200,
-              "Visual Workflow & AI Integrator",
-              2200,
-            ]}
-            wrapper="span"
-            speed={50}
-            repeat={Infinity}
-            className="text-accent"
-          />
-        </div>
-        <p className="mt-4 text-base sm:text-lg text-gray-600 dark:text-gray-300 max-w-[44rem] mx-auto leading-relaxed">
-          Frontend Engineer with{" "}
-          <span className="font-semibold text-gray-900 dark:text-white">
-            4+ years of experience
-          </span>{" "}
-          building enterprise admin platforms, multilingual SaaS products, and visual workflow builders using React, Next.js, TypeScript, and AI-powered automations.
-        </p>
-      </motion.div>
-
-      {/* CTA buttons */}
-      <motion.div
-        className="flex flex-col sm:flex-row items-center justify-center gap-3 px-4 text-base font-medium flex-wrap"
-        initial={{ opacity: 0, y: 40 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.2 }}
-      >
-        <Link
-          href="#contact"
-          className="group bg-[#6366f1] hover:bg-[#4f46e5] text-white px-7 py-3 flex items-center gap-2 rounded-full outline-none focus:scale-105 hover:scale-105 active:scale-95 transition shadow-lg shadow-indigo-500/25 text-sm sm:text-base font-semibold"
-          onClick={() => {
-            const now = Date.now();
-            setActiveSection("Contact");
-            setTimeOfLastClick(now);
-          }}
-        >
-          Contact me
-          <BsArrowRight className="opacity-80 group-hover:translate-x-1 transition" />
-        </Link>
-
-        <a
-          className="group bg-white dark:bg-slate-800/90 text-gray-800 dark:text-white px-6 py-3 flex items-center gap-2 rounded-full outline-none focus:scale-105 hover:scale-105 active:scale-95 transition cursor-pointer border border-black/10 dark:border-slate-700 shadow-sm text-sm sm:text-base font-semibold"
-          href="/Raman-Resume.pdf"
-          download
-        >
-          Download CV
-          <HiDownload className="opacity-60 group-hover:translate-y-0.5 transition" />
-        </a>
-
-        {/* Copy email quick button */}
-        <button
-          onClick={copyEmail}
-          className="group bg-white dark:bg-slate-800/90 text-gray-700 dark:text-white px-5 py-3 flex items-center gap-2 rounded-full outline-none focus:scale-105 hover:scale-105 active:scale-95 transition cursor-pointer border border-black/10 dark:border-slate-700 shadow-sm text-sm font-semibold"
-          aria-label="Copy email address"
-        >
-          {copied ? (
-            <FiCheck className="text-emerald-500 text-base" />
-          ) : (
-            <FiCopy className="text-[#6366f1] text-base group-hover:rotate-12 transition-transform" />
-          )}
-          <span>{copied ? "Copied!" : "Copy Email"}</span>
-        </button>
-
-        <div className="flex items-center gap-3">
-          <a
-            className="bg-white dark:bg-slate-800/90 p-3.5 text-[#6366f1] hover:text-[#4f46e5] flex items-center rounded-full focus:scale-105 hover:scale-105 active:scale-95 transition cursor-pointer border border-black/10 dark:border-slate-700 shadow-sm"
-            href="https://www.linkedin.com/in/raman-nagar-733b78158"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="LinkedIn profile"
-          >
-            <BsLinkedin size={18} />
-          </a>
-
-          <a
-            className="bg-white dark:bg-slate-800/90 p-3.5 text-[#6366f1] hover:text-[#4f46e5] flex items-center rounded-full focus:scale-105 hover:scale-105 active:scale-95 transition cursor-pointer border border-black/10 dark:border-slate-700 shadow-sm"
-            href="https://github.com/Raman-Nagar"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="GitHub profile"
-          >
-            <FaGithubSquare size={20} />
-          </a>
-        </div>
-      </motion.div>
     </section>
   );
 }

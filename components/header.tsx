@@ -1,125 +1,172 @@
 "use client";
 
-import React, { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { links } from "@/lib/data";
+import React, { useState, useEffect } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import clsx from "clsx";
-import { useActiveSectionContext } from "@/context/active-section-context";
 import { HiMenuAlt3, HiX } from "react-icons/hi";
+import { links, SITE } from "@/lib/data";
+import { useActiveSectionContext } from "@/context/active-section-context";
 
 export default function Header() {
+  const pathname = usePathname();
+  const isHome = pathname === "/";
   const { activeSection, setActiveSection, setTimeOfLastClick } =
     useActiveSectionContext();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
 
-  const handleClick = (name: (typeof links)[number]["name"]) => {
-    // eslint-disable-next-line react-hooks/purity
-    const now = Date.now();
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMenuOpen(false);
+    };
+    if (menuOpen) {
+      window.addEventListener("keydown", onKeyDown);
+      return () => window.removeEventListener("keydown", onKeyDown);
+    }
+  }, [menuOpen]);
+
+  const handleLinkClick = (name: (typeof links)[number]["name"]) => {
     setActiveSection(name);
-    setTimeOfLastClick(now);
+    setTimeOfLastClick(Date.now());
     setMenuOpen(false);
   };
 
   return (
-    <header className="z-[999] relative">
-      {/* desktop nav pill */}
-      <motion.div
-        className="fixed top-0 left-1/2 h-[4.5rem] w-full rounded-none border border-white/50 bg-white/75 shadow-lg shadow-black/[0.05] backdrop-blur-xl sm:top-6 sm:h-[3.25rem] sm:w-[40rem] sm:rounded-full dark:bg-slate-900/70 dark:border-slate-700/50 dark:shadow-black/20"
-        initial={{ y: -100, x: "-50%", opacity: 0 }}
-        animate={{ y: 0, x: "-50%", opacity: 1 }}
-      />
+    <header
+      className={clsx(
+        "fixed top-0 left-0 right-0 z-50 transition-colors duration-300",
+        scrolled
+          ? "bg-paper/95 backdrop-blur-sm border-b border-line"
+          : "bg-paper/80 backdrop-blur-sm border-b border-transparent"
+      )}
+    >
+      <div className="mx-auto flex h-[4.5rem] max-w-6xl items-center justify-between px-6 sm:px-10">
+        {/* Brand wordmark */}
+        <Link
+          href="/"
+          onClick={() => isHome && handleLinkClick("Home")}
+          className="font-display text-lg font-semibold tracking-tight text-ink hover:text-accent transition-colors"
+        >
+          {SITE.name}
+          <span className="text-accent">.</span>
+        </Link>
 
-      {/* desktop links */}
-      <nav className="hidden sm:flex fixed top-[1.7rem] left-1/2 -translate-x-1/2">
-        <ul className="flex items-center gap-1 text-[0.9rem] font-medium text-gray-500">
-          {links.map((link) => (
-            <motion.li
-              className="relative flex items-center justify-center"
-              key={link.hash}
-              initial={{ y: -100, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-            >
+        {/* Desktop navigation */}
+        <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-7">
+          {links.map((link) => {
+            const href = isHome ? link.hash : `/${link.hash}`;
+            const isActive = isHome && activeSection === link.name;
+            return (
               <Link
+                key={link.hash}
+                href={href}
+                onClick={() => isHome && handleLinkClick(link.name)}
+                aria-current={isActive ? "true" : undefined}
                 className={clsx(
-                  "flex items-center px-4 py-2 rounded-full hover:text-gray-950 transition dark:hover:text-white",
-                  {
-                    "text-gray-950 dark:text-white font-semibold":
-                      activeSection === link.name,
-                    "dark:text-gray-400": activeSection !== link.name,
-                  }
+                  "text-sm transition-colors relative py-1",
+                  isActive
+                    ? "text-ink font-medium"
+                    : "text-ink-muted hover:text-ink"
                 )}
-                href={link.hash}
-                onClick={() => handleClick(link.name)}
               >
                 {link.name}
-                {link.name === activeSection && (
-                  <motion.span
-                    className="absolute inset-0 rounded-full bg-[#6366f1]/10 dark:bg-[#6366f1]/20 -z-10"
-                    layoutId="activeSection"
-                    transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                {isActive && (
+                  <span
+                    aria-hidden="true"
+                    className="absolute left-0 right-0 -bottom-[2px] h-[1.5px] bg-accent"
                   />
                 )}
               </Link>
-            </motion.li>
-          ))}
-        </ul>
-      </nav>
+            );
+          })}
+        </nav>
 
-      {/* mobile: title + hamburger */}
-      <div className="sm:hidden fixed top-0 left-0 right-0 h-[4.5rem] flex items-center justify-between px-5">
-        <motion.span
-          className="font-display font-bold text-[#6366f1] text-lg"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-        >
-          Raman.
-        </motion.span>
-        <motion.button
-          className="p-2 rounded-full bg-white/80 dark:bg-slate-800/80 border border-black/10 dark:border-slate-700/50 backdrop-blur-sm shadow-sm text-gray-700 dark:text-white"
-          onClick={() => setMenuOpen((o) => !o)}
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          aria-label="Toggle menu"
+        {/* Desktop right action */}
+        <div className="hidden md:flex items-center gap-4">
+          <Link
+            href={isHome ? "#contact" : "/#contact"}
+            onClick={() => isHome && handleLinkClick("Contact")}
+            className="text-sm font-medium text-ink border-b border-ink/40 pb-0.5 hover:border-accent hover:text-accent transition-colors"
+          >
+            Start a Project
+          </Link>
+        </div>
+
+        {/* Mobile menu button */}
+        <button
+          type="button"
+          className="md:hidden inline-flex h-10 w-10 items-center justify-center rounded-full border border-line bg-surface-elevated text-ink hover:border-ink/40 transition-colors"
+          onClick={() => setMenuOpen((prev) => !prev)}
+          aria-expanded={menuOpen}
+          aria-controls="mobile-navigation"
+          aria-label={menuOpen ? "Close menu" : "Open menu"}
         >
           {menuOpen ? <HiX size={20} /> : <HiMenuAlt3 size={20} />}
-        </motion.button>
+        </button>
       </div>
 
-      {/* mobile dropdown menu */}
-      <AnimatePresence>
-        {menuOpen && (
-          <motion.div
-            className="sm:hidden fixed top-[4.5rem] left-0 right-0 z-[998] bg-white/90 dark:bg-slate-900/90 backdrop-blur-xl border-b border-black/5 dark:border-slate-700/50 shadow-xl"
-            initial={{ opacity: 0, y: -10 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
-            transition={{ duration: 0.2 }}
-          >
-            <ul className="flex flex-col py-3">
-              {links.map((link) => (
+      {/* Mobile navigation drawer */}
+      {menuOpen && (
+        <nav
+          id="mobile-navigation"
+          aria-label="Mobile navigation"
+          className="md:hidden border-t border-line bg-paper px-6 py-5 shadow-lg"
+        >
+          <ul className="flex flex-col divide-y divide-line">
+            {links.map((link) => {
+              const href = isHome ? link.hash : `/${link.hash}`;
+              const isActive = isHome && activeSection === link.name;
+              return (
                 <li key={link.hash}>
                   <Link
-                    href={link.hash}
-                    onClick={() => handleClick(link.name)}
+                    href={href}
+                    onClick={() => isHome && handleLinkClick(link.name)}
+                    aria-current={isActive ? "true" : undefined}
                     className={clsx(
-                      "flex items-center px-6 py-3 text-sm font-medium transition",
-                      activeSection === link.name
-                        ? "text-[#6366f1] bg-[#6366f1]/5 font-semibold"
-                        : "text-gray-600 dark:text-gray-400 hover:text-[#6366f1] hover:bg-[#6366f1]/5"
+                      "flex items-center justify-between py-3.5 text-base transition-colors",
+                      isActive
+                        ? "text-accent font-medium"
+                        : "text-ink hover:text-accent"
                     )}
                   >
-                    {link.name}
-                    {activeSection === link.name && (
-                      <span className="ml-auto h-1.5 w-1.5 rounded-full bg-[#6366f1]" />
+                    <span>{link.name}</span>
+                    {isActive && (
+                      <span
+                        aria-hidden="true"
+                        className="h-1.5 w-1.5 rounded-full bg-accent"
+                      />
                     )}
                   </Link>
                 </li>
-              ))}
-            </ul>
-          </motion.div>
-        )}
-      </AnimatePresence>
+              );
+            })}
+          </ul>
+          <div className="mt-5 flex flex-col gap-3">
+            <Link
+              href={isHome ? "#contact" : "/#contact"}
+              onClick={() => isHome && handleLinkClick("Contact")}
+              className="btn-primary w-full"
+            >
+              Start a Project
+            </Link>
+            <Link
+              href="/resume"
+              onClick={() => setMenuOpen(false)}
+              className="btn-secondary w-full"
+            >
+              View Resume
+            </Link>
+          </div>
+        </nav>
+      )}
     </header>
   );
 }

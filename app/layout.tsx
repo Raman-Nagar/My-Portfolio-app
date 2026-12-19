@@ -1,73 +1,77 @@
 import Header from "@/components/header";
 import "./globals.css";
-import { Inter, Sora } from "next/font/google";
+import { Inter, Fraunces } from "next/font/google";
 import ActiveSectionContextProvider from "@/context/active-section-context";
 import Footer from "@/components/footer";
 import ThemeSwitch from "@/components/theme-switch";
 import ThemeContextProvider from "@/context/theme-context";
+import MotionProvider from "@/components/motion-provider";
 import { Toaster } from "react-hot-toast";
 import type { Metadata } from "next";
-import ScrollProgress from "@/components/scroll-progress";
-import BackToTop from "@/components/back-to-top";
+import { SITE } from "@/lib/data";
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
-const sora = Sora({
+const inter = Inter({
   subsets: ["latin"],
-  variable: "--font-sora",
-  weight: ["400", "600", "700", "800"],
+  variable: "--font-inter",
+  display: "swap",
 });
 
-const siteUrl = "https://www.ramannagar.in";
+const fraunces = Fraunces({
+  subsets: ["latin"],
+  variable: "--font-fraunces",
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
+});
 
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
+  metadataBase: new URL(SITE.url),
   title: {
-    default: "Raman Nagar | Frontend Engineer — React, Next.js, TypeScript",
+    default: "Raman Nagar — Frontend Engineer & Independent Web Developer",
     template: "%s | Raman Nagar",
   },
   description:
-    "Frontend Engineer with 4+ years of experience building enterprise SaaS platforms, multilingual web apps, visual workflow builders, and AI-powered automations using React, Next.js, TypeScript, and Docker/AWS.",
+    "Independent web developer and Frontend Engineer with 4+ years of experience specializing in React, Next.js, TypeScript, enterprise SaaS interfaces, and premium business websites.",
   keywords: [
     "Raman Nagar",
     "Frontend Engineer",
+    "Independent Web Developer",
     "React Developer",
     "Next.js Developer",
     "TypeScript Developer",
-    "React Flow",
+    "Freelance Web Developer",
+    "SaaS Dashboard Engineer",
+    "Business Website Development",
     "TanStack Query",
     "Redux Toolkit",
-    "n8n Workflow Automation",
-    "next-intl Multilingual",
-    "Frontend Developer India",
-    "React Next.js Portfolio",
+    "React Flow",
+    "next-intl",
     "Indore Developer",
   ],
-  authors: [{ name: "Raman Nagar", url: siteUrl }],
+  authors: [{ name: "Raman Nagar", url: SITE.url }],
   creator: "Raman Nagar",
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: siteUrl,
-    siteName: "Raman Nagar | Frontend Engineer",
-    title: "Raman Nagar | Frontend Engineer — React, Next.js, TypeScript",
+    url: SITE.url,
+    siteName: "Raman Nagar",
+    title: "Raman Nagar — Frontend Engineer & Independent Web Developer",
     description:
-      "Frontend Engineer with 4+ years of experience building enterprise SaaS platforms, multilingual web apps, visual workflow builders, and AI-powered automations using React, Next.js, TypeScript, and Docker/AWS.",
+      "Building digital experiences that move businesses forward. React, Next.js, TypeScript, enterprise SaaS interfaces, and premium business websites.",
     images: [
       {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "Raman Nagar — Frontend Engineer",
+        alt: "Raman Nagar — Frontend Engineer & Independent Web Developer",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Raman Nagar | Frontend Engineer — React, Next.js, TypeScript",
+    title: "Raman Nagar — Frontend Engineer & Independent Web Developer",
     description:
-      "Frontend Engineer with 4+ years of experience building enterprise SaaS platforms, multilingual web apps, visual workflow builders, and AI-powered automations using React, Next.js, TypeScript, and Docker/AWS.",
+      "React, Next.js, TypeScript, enterprise SaaS interfaces, and premium business websites.",
     images: ["/og-image.png"],
-    creator: "@raman_nagar_dev",
   },
   robots: {
     index: true,
@@ -81,12 +85,36 @@ export const metadata: Metadata = {
     },
   },
   alternates: {
-    canonical: siteUrl,
+    canonical: SITE.url,
   },
   verification: {
     google: "fPe56k8TwdW3VAlmSdoEsc8DZuoMQrN6bKYge_9LdJo",
   },
   manifest: "/manifest.webmanifest",
+};
+
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: SITE.name,
+  url: SITE.url,
+  email: `mailto:${SITE.email}`,
+  jobTitle: "Frontend Engineer & Independent Web Developer",
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Indore",
+    addressCountry: "IN",
+  },
+  sameAs: [SITE.github, SITE.linkedin],
+  knowsAbout: [
+    "React",
+    "Next.js",
+    "TypeScript",
+    "Tailwind CSS",
+    "SaaS Dashboards",
+    "Web Application Development",
+    "Business Websites",
+  ],
 };
 
 export default function RootLayout({
@@ -95,10 +123,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className="!scroll-smooth" suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning>
       <head>
-        <meta name="theme-color" content="#6366f1" />
-        {/* Instant Zero-FOUC theme script */}
+        <meta name="theme-color" content="#b4532a" />
         <script
           dangerouslySetInnerHTML={{
             __html: `
@@ -116,27 +143,39 @@ export default function RootLayout({
             `,
           }}
         />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+        />
       </head>
       <body
-        className={`${inter.variable} ${sora.variable} font-sans bg-gray-50 text-gray-950 relative pt-28 sm:pt-36 dark:bg-[#0a0f1e] dark:text-gray-50 dark:text-opacity-90 noise`}
+        className={`${inter.variable} ${fraunces.variable} font-sans bg-paper text-ink antialiased overflow-x-hidden`}
       >
-        {/* mesh gradient background */}
-        <div className="fixed inset-0 -z-20 bg-[radial-gradient(ellipse_80%_50%_at_50%_-20%,rgba(99,102,241,0.12),transparent)] dark:bg-[radial-gradient(ellipse_80%_50%_at_50%_-20%,rgba(99,102,241,0.18),transparent)] pointer-events-none" />
-
-        {/* accent blobs — soft and ambient */}
-        <div className="fixed top-[-10rem] -z-10 right-[5rem] h-[45rem] w-[45rem] rounded-full bg-indigo-200/40 dark:bg-indigo-900/20 blur-[8rem] pointer-events-none" />
-        <div className="fixed top-[20rem] -z-10 left-[-20rem] h-[40rem] w-[55rem] rounded-full bg-violet-200/30 dark:bg-violet-900/15 blur-[8rem] pointer-events-none" />
-        <div className="fixed bottom-[-10rem] -z-10 right-[-10rem] h-[35rem] w-[35rem] rounded-full bg-pink-200/20 dark:bg-pink-900/10 blur-[8rem] pointer-events-none" />
-
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[1000] focus:rounded-full focus:bg-accent focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-white"
+        >
+          Skip to main content
+        </a>
         <ThemeContextProvider>
           <ActiveSectionContextProvider>
-            <ScrollProgress />
-            <Header />
-            {children}
-            <Footer />
-            <BackToTop />
-            <Toaster position="top-right" />
-            <ThemeSwitch />
+            <MotionProvider>
+              <Header />
+              {children}
+              <Footer />
+              <ThemeSwitch />
+              <Toaster
+                position="top-right"
+                toastOptions={{
+                  style: {
+                    background: "var(--surface-elevated)",
+                    color: "var(--ink)",
+                    border: "1px solid var(--line)",
+                    fontSize: "0.875rem",
+                  },
+                }}
+              />
+            </MotionProvider>
           </ActiveSectionContextProvider>
         </ThemeContextProvider>
       </body>
