@@ -8,6 +8,7 @@ import { enterpriseCaseStudies, projectsData } from "@/lib/data";
 import { useSectionInView } from "@/lib/hooks";
 import SectionHeading from "./section-heading";
 import ProjectCard from "./project";
+import ProjectCover from "./project-cover";
 
 const filters = [
   "All",
@@ -150,29 +151,43 @@ export default function Projects() {
             {enterpriseCaseStudies.map((study) => (
               <article
                 key={study.slug}
-                className="flex flex-col justify-between rounded-xl border border-line bg-surface-elevated p-6 transition-colors hover:border-ink/30"
+                className="group flex flex-col justify-between overflow-hidden rounded-xl border border-line bg-surface-elevated transition-colors hover:border-ink/30"
               >
                 <div>
-                  <p className="text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-accent">
-                    {study.organization}
-                  </p>
-                  <h4 className="mt-2 font-display text-xl font-medium text-ink leading-snug">
-                    <Link
-                      href={`/work/${study.slug}`}
-                      className="hover:text-accent transition-colors"
-                    >
-                      {study.title}
-                    </Link>
-                  </h4>
-                  <p className="mt-1 text-xs text-ink-muted">{study.timeline}</p>
-                  <p className="mt-3 text-sm text-ink-muted leading-relaxed">
-                    {study.summary}
-                  </p>
+                  <Link
+                    href={`/work/${study.slug}`}
+                    aria-label={`Read case study for ${study.title}`}
+                    className="block border-b border-line"
+                  >
+                    <ProjectCover
+                      project={study}
+                      aspectClass="aspect-[16/9]"
+                    />
+                  </Link>
+                  <div className="p-6 pb-4">
+                    <p className="text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-accent">
+                      {study.organization}
+                    </p>
+                    <h4 className="mt-2 font-display text-xl font-medium text-ink leading-snug">
+                      <Link
+                        href={`/work/${study.slug}`}
+                        className="hover:text-accent transition-colors"
+                      >
+                        {study.title}
+                      </Link>
+                    </h4>
+                    <p className="mt-1 text-xs text-ink-muted">
+                      {study.timeline}
+                    </p>
+                    <p className="mt-3 text-sm text-ink-muted leading-relaxed">
+                      {study.summary}
+                    </p>
+                  </div>
                 </div>
 
-                <div className="mt-6 pt-4 border-t border-line flex items-center justify-between">
+                <div className="mx-6 mb-6 pt-4 border-t border-line flex items-center justify-between">
                   <span className="text-xs text-ink-muted">
-                    Experience Case Study
+                    Experience-Based Case Study
                   </span>
                   <Link
                     href={`/work/${study.slug}`}

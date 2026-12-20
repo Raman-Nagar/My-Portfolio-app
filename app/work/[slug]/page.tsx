@@ -170,6 +170,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
             project={project}
             priority
             aspectClass="aspect-[16/9]"
+            showFooterCta={false}
           />
           {project.image && (
             <p className="mt-3 text-xs text-ink-muted">

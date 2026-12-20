@@ -509,12 +509,14 @@ export const enterpriseCaseStudies: ProjectItem[] = [
     category: "SaaS & Web Applications",
     status: "Experience-Based Case Study",
     statusNote:
-      "Professional employment contribution at Whitelotus Corporation. No proprietary source code or private data is displayed.",
+      "Professional employment contribution at Whitelotus Corporation. Publicly displayed screenshot approved by portfolio owner.",
     organization: "Whitelotus Corporation",
     timeline: "September 2025 – Present",
     role: "Frontend Engineer (Team Product)",
     summary:
       "Frontend development for an invoicing SaaS built with Next.js, TypeScript, and TanStack Query, featuring manual invoicing, eFaktura-to-SEF sync interfaces, and Serbian/Russian/English localization.",
+    image: "/wemindgo.png",
+    imageAlt: "wemindGo multilingual SaaS sign-in screen",
     tags: [
       "Next.js",
       "TypeScript",
@@ -576,12 +578,14 @@ export const enterpriseCaseStudies: ProjectItem[] = [
     category: "SaaS & Web Applications",
     status: "Experience-Based Case Study",
     statusNote:
-      "Professional employment contribution at Dream Cyber Infoway. Visuals are sanitized architectural diagrams only.",
+      "Professional employment contribution at Dream Cyber Infoway. Screenshot approved by portfolio owner.",
     organization: "Dream Cyber Infoway",
     timeline: "July 2023 – June 2025",
     role: "Frontend Developer (Team Product)",
     summary:
       "Enterprise admin dashboard built with React, Next.js, TypeScript, Redux Toolkit, and Material UI, featuring role-based access control, a React Flow workflow builder, and React Query Builder.",
+    image: "/tcp.png",
+    imageAlt: "The Credit Pros enterprise admin dashboard interface",
     tags: [
       "React",
       "Next.js",
@@ -647,12 +651,14 @@ export const enterpriseCaseStudies: ProjectItem[] = [
     category: "SaaS & Web Applications",
     status: "Experience-Based Case Study",
     statusNote:
-      "Professional employment contribution at Dream Cyber Infoway.",
+      "Professional employment contribution at Dream Cyber Infoway. Screenshot approved by portfolio owner.",
     organization: "Dream Cyber Infoway",
     timeline: "July 2023 – June 2025",
     role: "Frontend / Full-Stack Contributor",
     summary:
       "Admin dashboard for Codeez LMS covering course management, lead workflows, trainer allocations, and review moderation with Next.js, Redux Toolkit, Tailwind CSS, Node.js, Prisma, and MongoDB.",
+    image: "/codeez.png",
+    imageAlt: "Codeez LMS courses interface",
     tags: [
       "Next.js",
       "Redux Toolkit",

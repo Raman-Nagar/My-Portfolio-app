@@ -55,6 +55,7 @@ interface ProjectCoverProps {
   project: ProjectItem;
   priority?: boolean;
   aspectClass?: string;
+  showFooterCta?: boolean;
 }
 
 /**
@@ -66,6 +67,7 @@ export default function ProjectCover({
   project,
   priority = false,
   aspectClass = "aspect-[1800/971]",
+  showFooterCta = true,
 }: ProjectCoverProps) {
   if (project.image) {
     return (
@@ -136,13 +138,20 @@ export default function ProjectCover({
         </p>
       </div>
 
-      <div className="flex items-center justify-between gap-4 pt-3 border-t border-current/10">
+      <div
+        className={clsx(
+          "flex items-center justify-between gap-4 pt-3 border-t",
+          theme.border
+        )}
+      >
         <span className={clsx("text-[0.7rem] tracking-wide", theme.muted)}>
           {project.coverMeta}
         </span>
-        <span className={clsx("text-[0.7rem] font-medium", theme.fg)}>
-          Case Study →
-        </span>
+        {showFooterCta && (
+          <span className={clsx("text-[0.7rem] font-medium", theme.fg)}>
+            Case Study →
+          </span>
+        )}
       </div>
     </div>
   );
