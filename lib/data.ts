@@ -807,7 +807,7 @@ export const experiencesData: ExperienceItem[] = [
   {
     title: "Frontend Engineer",
     company: "Whitelotus Corporation",
-    location: "Indore, MP",
+    location: "Ahmedabad, Gujarat",
     date: "September 2025 – Present",
     current: true,
     summary:
